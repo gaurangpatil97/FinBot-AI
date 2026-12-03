@@ -1,0 +1,1 @@
+v1 evaluation artifacts, kept for history only. Retired: Craftsman results were scored against Astral reference answers and some runs include ground-truth chunks in the index. Do not quote these scores, do not import this code, do not use these question sets for v2.
