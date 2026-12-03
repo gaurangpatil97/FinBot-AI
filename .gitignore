@@ -21,3 +21,6 @@ frontend/.env.local
 .DS_Store
 backend/sessions.db
 backend/logs/
+
+tmp/
+output/
