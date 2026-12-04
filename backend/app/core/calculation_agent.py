@@ -1,6 +1,7 @@
 import json
 import re
 import ast
+from pathlib import Path
 
 import chromadb
 import openai
@@ -269,7 +270,7 @@ def fetch_metric(metric_name: str, sheet: str, year: str, company_slug: str | No
             return None
 
         collection_name = f"{company_slug}_excel"
-        chroma_path = str(settings.BASE_DIR / "chroma_store" / company_slug / "excel")
+        chroma_path = str(Path(settings.CHROMA_BASE_DIR) / company_slug / "excel")
         company_client = get_persistent_client(chroma_path)
         try:
             collection = company_client.get_collection(collection_name)
@@ -476,7 +477,7 @@ def resolve_relative_years(question: str, company_slug: str) -> list[str] | None
         
         
     try:
-        chroma_path = str(settings.BASE_DIR / "chroma_store" / company_slug / "excel")
+        chroma_path = str(Path(settings.CHROMA_BASE_DIR) / company_slug / "excel")
         company_client = get_persistent_client(chroma_path)
         collection_name = f"{company_slug}_excel"
         collection = company_client.get_collection(collection_name)

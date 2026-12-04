@@ -19,9 +19,9 @@ from config import settings
 from prometheus_fastapi_instrumentator import Instrumentator
 
 # File sink — structured JSON logs alongside the default console sink
-Path("logs").mkdir(exist_ok=True)
+settings.LOG_DIR.mkdir(parents=True, exist_ok=True)
 logger.add(
-    "logs/finbot.json",
+    str(settings.LOG_DIR / "finbot.json"),
     serialize=True,
     rotation="10 MB",
     level="INFO",

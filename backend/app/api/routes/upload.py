@@ -11,7 +11,7 @@ from loguru import logger
 from app.core.ingestor import ingest_uploaded_file, get_collection_name, get_chroma_path
 from app.db.vector_store import get_persistent_client
 from app.models.schemas import EmbedResponse, UploadResponse
-from config import settings
+from config import settings, resolve_data_path
 
 router = APIRouter(tags=["upload"])
 
@@ -56,7 +56,7 @@ async def upload_file(
             "quarter": quarter,
             "status": "uploaded",
             "chunks": 0,
-            "path": str(destination),
+            "path": destination.relative_to(settings.DATA_DIR).as_posix(),
         })
         break
 
@@ -151,7 +151,7 @@ def _run_ingestion(company_slug: str, files: list[dict], images_only: bool = Fal
             result = ingest_uploaded_file(
                 company_slug=company_slug,
                 file_type=file_type,
-                file_path=Path(file_record["path"]),
+                file_path=resolve_data_path(file_record["path"]),
                 year=file_record.get("year"),
                 quarter=file_record.get("quarter"),
                 images_only=file_images_only,

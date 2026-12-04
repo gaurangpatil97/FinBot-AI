@@ -6,8 +6,10 @@ from pathlib import Path
 from typing import List, Dict, Any, Optional
 
 from app.models.schemas import Citation
+from config import settings
 
-DB_PATH = Path(__file__).parent.parent.parent / "sessions.db"
+DB_PATH = settings.SESSIONS_DB_PATH
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 def get_connection():
     conn = sqlite3.connect(str(DB_PATH))

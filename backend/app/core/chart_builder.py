@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from pathlib import Path
 from typing import List, Optional
 import json
 import openai
@@ -13,7 +14,7 @@ from config import settings
 def get_available_years(company_slug: str) -> List[str]:
     """Helper to retrieve all unique years present in the company's Excel database."""
     try:
-        path = str(settings.BASE_DIR / "chroma_store" / company_slug / "excel")
+        path = str(Path(settings.CHROMA_BASE_DIR) / company_slug / "excel")
         company_client = get_persistent_client(path)
         collection = company_client.get_collection(f"{company_slug}_excel")
         results = collection.get(include=["metadatas"])

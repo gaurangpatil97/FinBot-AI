@@ -1,4 +1,5 @@
 # Python
+.venv/
 venv/
 __pycache__/
 .pytest_cache/
@@ -7,10 +8,9 @@ __pycache__/
 .env
 *.pkl
 
-# Data — never commit uploads or vector DB
-backend/data/
-backend/chroma_store/
-backend/companies.json
+# Data — never commit uploads, DBs, or vector DB
+data/*
+!data/.gitkeep
 
 # Node
 node_modules/
@@ -20,8 +20,6 @@ frontend/.env.local
 # Misc
 *.sqlite3
 .DS_Store
-backend/sessions.db
-backend/logs/
 
 tmp/
 output/
